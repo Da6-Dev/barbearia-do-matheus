@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { photosPendingApproval } from "./data/photos.ts";
+import { photosAreDemo } from "./data/photos.ts";
 import { Home } from "./pages/Home.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { Privacy } from "./pages/Privacy.tsx";
@@ -17,7 +17,7 @@ const pages: Record<PageId, { body: ReactElement; seo: Omit<SeoProps, "siteUrl">
       description:
         "Corte, barba e atendimento infantil no Boa Vista, em Itajubá. Nota 5,0 no Google com mais de 300 avaliações. Agende seu horário on-line.",
       // Sem autorização das fotos, o site não deve aparecer no Google.
-      indexable: !photosPendingApproval,
+      indexable: !photosAreDemo,
     },
   },
   privacy: {

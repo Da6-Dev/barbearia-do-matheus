@@ -6,7 +6,7 @@ export function Location() {
   const { address, openingHours, paymentMethods } = site;
   return (
     <section id="onde-fica" className="py-section">
-      <div className="page split split-top">
+      <div className="page split">
         <div>
           <h2 className="title-lg">Procure o toldo listrado</h2>
           <address className="mt-4 text-lg md:text-xl not-italic">
@@ -45,11 +45,7 @@ export function Location() {
             <WhatsAppButton placement="onde_fica" />
           </div>
         </div>
-        <Photo
-          name="salao"
-          sizes="(width >= 48rem) 50vw, 100vw"
-          className="train-window salon-photo"
-        />
+        <Photo name="salao" sizes="(width >= 48rem) 50vw, 100vw" className="photo" />
       </div>
     </section>
   );

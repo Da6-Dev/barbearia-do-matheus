@@ -7,8 +7,8 @@ const kebab = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCas
 
 const lines = [
   ...Object.entries(colors).map(([name, value]) => `--color-${kebab(name)}: ${value};`),
-  `--font-display: "${typography.displayFont}", "Arial Narrow", sans-serif;`,
-  `--font-sign: "Rye", "Rockwell", serif;`,
+  `--font-display: "${typography.displayFont}", "Rockwell", serif;`,
+  `--font-label: "Barlow Condensed", "Arial Narrow", sans-serif;`,
   `--font-body: "${typography.bodyFont}", system-ui, sans-serif;`,
   ...["sm", "md", "lg"].map((name) => `--radius-${name}: ${radii[name]};`),
   `--spacing-section: clamp(${spacing.sectionYMobile}, 9vw, ${spacing.sectionYDesktop});`,

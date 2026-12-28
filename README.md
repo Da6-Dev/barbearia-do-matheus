@@ -14,4 +14,4 @@ npm run preview  # abre o dist/
 - Fotos: `public/img/` e `src/data/photos.ts`
 - Cores e fontes: `design-tokens.json`
 
-Para publicar, defina `SITE_URL` (veja `.env.example`). O site só pode ser indexado pelo Google quando `photosPendingApproval` for `false` em `src/data/photos.ts`.
+Para publicar, defina `SITE_URL` (veja `.env.example`). O site só pode ser indexado pelo Google quando `photosAreDemo` for `false` em `src/data/photos.ts`.

@@ -12,8 +12,9 @@ export function Home() {
   return (
     <Layout>
       <Hero />
-      <Reviews />
+      <div className="pole" aria-hidden="true" />
       <Prices />
+      <Reviews />
       <Kids />
       <Team />
       <Course />

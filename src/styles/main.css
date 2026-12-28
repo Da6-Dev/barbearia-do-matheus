@@ -1,7 +1,7 @@
 @import "tailwindcss" source("../");
 @import "./tokens.css";
 
-/* O azul do toldo não cabe no contrato de tokens, que tem um só destaque. */
+/* O azul da marca não cabe no contrato de tokens, que tem um só destaque. */
 @theme static {
   --color-blue: #17338f;
 }
@@ -27,7 +27,7 @@
   font-display: swap;
 }
 
-/* A letra do toldo. */
+/* Letreiro de barbearia antiga. */
 @font-face {
   font-family: "Rye";
   src: url("../assets/fonts/rye-latin-400-normal.woff2") format("woff2");
@@ -47,7 +47,7 @@
 
   @media (width >= 64rem) {
     html {
-      font-size: 112.5%;
+      font-size: 106.25%;
       scroll-padding-top: 4rem;
     }
   }
@@ -80,50 +80,35 @@
     padding-inline: max(1.25rem, env(safe-area-inset-left));
   }
 
-  /* Títulos pintados, como nas artes e na camiseta da equipe. */
   .title-hero,
   .title-lg,
-  .title-md,
-  .title-sm {
+  .title-md {
     font-family: var(--font-display);
-    font-weight: 800;
-    text-transform: uppercase;
+    font-weight: 400;
     text-wrap: balance;
   }
 
   .title-hero {
-    color: var(--color-blue);
-    font-size: clamp(2.6rem, 1.1rem + 10vw, 5rem);
-    line-height: 0.95;
-    letter-spacing: -0.015em;
+    font-size: clamp(2.9rem, 1.6rem + 6.2vw, 7rem);
+    line-height: 1;
   }
 
   .title-lg {
-    font-size: clamp(2.1rem, 1.5rem + 2.6vw, 4.2rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.9rem, 1.35rem + 2.3vw, 3.5rem);
+    line-height: 1.12;
   }
 
   .title-md {
-    font-size: clamp(1.45rem, 1.2rem + 1vw, 2.4rem);
-    line-height: 1.02;
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+    line-height: 1.15;
   }
 
-  .title-sm {
-    font-size: 1.4rem;
-    line-height: 1.05;
-  }
-
-  /* Números na letra do toldo. */
-  .sign-number {
-    font-family: var(--font-sign);
-    font-size: clamp(4rem, 3rem + 4vw, 6.5rem);
-    line-height: 0.85;
-    white-space: nowrap;
-  }
-
-  .sign-number small {
-    font-size: 0.4em;
+  .label-lg {
+    font-family: var(--font-label);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
   }
 
   /* Botões e links. */
@@ -134,7 +119,7 @@
     justify-content: center;
     border-radius: var(--radius-sm);
     padding: 0.6rem 1.25rem;
-    font-family: var(--font-display);
+    font-family: var(--font-label);
     font-size: 1.35rem;
     font-weight: 800;
     line-height: 1.1;
@@ -157,7 +142,7 @@
   }
 
   .topbar .button-book:focus-visible,
-  .prices .button-book:focus-visible {
+  .hero .button-book:focus-visible {
     outline-color: var(--color-surface);
   }
 
@@ -235,6 +220,11 @@
       color: var(--color-surface);
     }
 
+    .hero .button-outline:hover {
+      background: var(--color-surface);
+      color: var(--color-ink);
+    }
+
     .button-light:hover {
       background: var(--color-surface-alt);
     }
@@ -276,202 +266,88 @@
     color: var(--color-surface);
   }
 
-  /* Toldo: mesma ordem de cores da fachada, sempre centralizado. */
-  .awning {
-    --stripe: clamp(2.75rem, 7vw, 6rem);
-    --fabric: repeating-linear-gradient(
-      to right,
-      var(--color-surface) 0 var(--stripe),
-      var(--color-blue) 0 calc(var(--stripe) * 2),
-      var(--color-surface) 0 calc(var(--stripe) * 3),
-      var(--color-danger) 0 calc(var(--stripe) * 4)
+  /* Listras do poste de barbeiro. */
+  .pole {
+    height: 1.25rem;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-danger) 0 1rem,
+      var(--color-surface) 1rem 2rem,
+      var(--color-blue) 2rem 3rem,
+      var(--color-surface) 3rem 4rem
     );
-    --fabric-start: calc(50% - var(--stripe) / 2);
-
-    position: relative;
-    z-index: 2;
-    overflow-x: clip;
-    /* A perspectiva encurta o topo: sobe para encostar na barra. */
-    margin-top: -0.75rem;
-    filter: drop-shadow(0 10px 10px rgb(11 16 24 / 0.35));
   }
 
-  .awning-roof,
-  .awning-front,
-  .awning-valance {
-    /* Largura múltipla do padrão, para a listra branca cair no centro. */
-    width: calc(var(--stripe) * 41);
-    margin-left: calc(50% - var(--stripe) * 20.5);
-    background: var(--fabric);
-  }
-
-  .awning-roof {
-    height: clamp(1.5rem, 3.4vw, 2.75rem);
-    filter: brightness(1.18) saturate(0.75);
-    transform: perspective(14rem) rotateX(28deg);
-    transform-origin: bottom;
-  }
-
-  .awning-front {
-    height: clamp(5rem, 12.5vw, 10.5rem);
-    border-block: 3px solid #fff;
-    background: linear-gradient(rgb(255 255 255 / 0.12), rgb(11 16 24 / 0.14)), var(--fabric);
-  }
-
-  .awning-valance {
-    height: clamp(0.8rem, 2.4vw, 2rem);
-    background: linear-gradient(rgb(11 16 24 / 0.22), rgb(11 16 24 / 0.08)), var(--fabric);
-  }
-
-  .awning-sign {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: clamp(11.5rem, 32vw, 26rem);
-    transform: translate(-50%, -49%);
-    overflow: visible;
-  }
-
-  .awning-outline {
-    stroke: var(--color-surface);
-    stroke-width: 30;
-    stroke-linejoin: round;
-  }
-
-  .awning-word,
-  .awning-outline {
-    fill: var(--color-ink);
-    font-family: var(--font-sign);
-    text-anchor: middle;
-  }
-
-  /* Abertura: o azul das portas de vagão. */
+  /* Abertura */
   .hero {
+    position: relative;
     overflow: clip;
-    background: var(--color-surface-alt);
-  }
-
-  .hero-wall {
-    display: grid;
-  }
-
-  .hero-copy {
-    padding: 1.5rem 1.25rem 2rem;
+    background: var(--color-blue);
+    color: var(--color-surface);
   }
 
   .hero-photo {
-    /* No celular a foto vem logo abaixo do toldo, como a vitrine da loja. */
-    order: -1;
     width: 100%;
-    height: clamp(12rem, 34svh, 22rem);
+    height: clamp(13rem, 40svh, 24rem);
     object-fit: cover;
-    object-position: 50% 32%;
+    object-position: 50% 22%;
+    mask-image: linear-gradient(black 78%, transparent);
   }
 
-  @media (width >= 48rem) {
-    .hero-wall {
-      min-height: min(36rem, calc(100svh - 18rem));
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .hero-copy {
-      align-self: center;
-      padding: 2.5rem 2.5rem 2.5rem max(1.25rem, calc((100vw - var(--container-page)) / 2));
-    }
-
-    .hero-photo {
-      order: 0;
-      height: 0;
-      min-height: 100%;
-      object-position: 50% 45%;
-    }
-  }
-
-  @media (width >= 64rem) {
-    .title-hero {
-      font-size: clamp(5rem, 2.4rem + 7vw, 8.6rem);
-      line-height: 0.92;
-    }
-  }
-
-  @media (width >= 64rem) and (height < 62rem) {
-    .hero .title-hero {
-      font-size: min(13svh, 9vw);
-    }
-
-    .hero .hero-copy {
-      padding-block: 1.75rem;
-    }
-
-    .hero .awning-front {
-      height: 15svh;
-    }
-
-    .hero .awning-sign {
-      width: 38svh;
-    }
-  }
-
-  /* Telas baixas: celular pequeno e celular deitado. */
-  @media (width < 64rem) and (height < 38rem) {
-    .hero .awning-front {
-      height: 4.25rem;
-    }
-
-    .hero .awning-sign {
-      width: 9.5rem;
-    }
-
-    .hero .hero-copy {
-      padding-block: 1rem 1.25rem;
-    }
-  }
-
-  @media (48rem <= width < 64rem) and (height < 38rem) {
-    .hero .title-hero {
-      font-size: clamp(2.6rem, 14svh, 3.5rem);
-    }
+  .hero-copy {
+    position: relative;
+    margin-top: -1.75rem;
+    padding-bottom: 2rem;
   }
 
   @media (width < 48rem) and (height < 38rem) {
     .hero-photo {
-      height: 26svh;
+      height: 32svh;
     }
   }
 
-  /* Fotos com a moldura das janelas da porta. */
-  .train-window {
+  @media (width >= 48rem) {
+    .hero {
+      display: grid;
+      min-height: min(calc(100svh - 6.5rem), 50rem);
+      align-items: center;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 56%;
+      height: 100%;
+      object-position: 50% 24%;
+      mask-image: linear-gradient(to right, transparent, black 28%);
+    }
+
+    .hero-copy {
+      margin-top: 0;
+      padding-block: 2rem;
+    }
+
+    /* Texto e botões não passam por cima da foto. */
+    .hero-copy > p,
+    .hero-copy > .actions {
+      max-width: min(28rem, 42vw);
+    }
+
+    .hero .title-hero {
+      font-size: clamp(2.6rem, min(7.4vw, 15svh), 7.25rem);
+    }
+  }
+
+  .photo {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    border: 6px solid var(--color-surface-alt);
-    border-radius: 2.25rem;
+    border-radius: var(--radius-md);
     object-fit: cover;
-  }
-
-  .course-photo {
-    object-position: 50% 32%;
-  }
-
-  .salon-photo {
-    object-position: 50% 40%;
-  }
-
-  @media (width >= 64rem) {
-    .train-window {
-      aspect-ratio: auto;
-      border-width: 8px;
-      border-radius: var(--radius-lg);
-    }
-
-    .course-photo {
-      aspect-ratio: 1;
-    }
   }
 
   .split {
     display: grid;
-    gap: 1.75rem;
+    gap: 2rem;
     align-items: center;
   }
 
@@ -480,165 +356,176 @@
       grid-template-columns: 1fr 1fr;
       gap: clamp(2rem, 6vw, 5rem);
     }
-
-    .split-top {
-      align-items: start;
-    }
   }
 
-  /* Avaliações */
-  .reviews,
-  .team {
-    display: grid;
-    background: var(--color-surface);
-  }
-
-  .reviews-photo,
-  .team-photo {
-    width: 100%;
-    object-fit: cover;
-  }
-
-  /* No celular o poste fica ao lado da nota, encostado na borda. */
+  /* Avaliações: a foto some no preto, sem tarja por cima. */
   .reviews {
-    grid-template-columns: 1fr 30%;
-  }
-
-  .reviews-copy {
-    display: contents;
-  }
-
-  .reviews-head {
-    padding: 2.5rem 1.25rem;
+    position: relative;
+    overflow: clip;
+    background: #0a0705;
+    color: var(--color-surface);
   }
 
   .reviews-photo {
-    grid-area: 1 / 2;
-    height: 0;
-    min-height: 100%;
-    object-position: 60% 50%;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 60%;
+    mask-image: linear-gradient(black 70%, transparent);
   }
 
-  .reviews-others {
-    display: grid;
-    grid-column: 1 / -1;
-    gap: 1.5rem;
-    padding: 0 1.25rem var(--spacing-section);
-  }
-
-  .team-photo {
-    aspect-ratio: 5 / 4;
-    object-position: 50% 62%;
-  }
-
-  .team-copy {
-    padding: 2.25rem 1.25rem;
-  }
-
-  .reviews-score {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 0.75rem 1rem;
-  }
-
-  .reviews-score .sign-number {
-    color: var(--color-danger);
+  .reviews-copy {
+    position: relative;
+    padding-block: 0.5rem var(--spacing-section);
   }
 
   @media (width >= 48rem) {
-    .reviews {
-      grid-template-columns: 2fr 3fr;
+    .reviews-photo {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 62%;
+      height: 100%;
+      object-position: 100% 50%;
+      mask-image: linear-gradient(to right, transparent 5%, black 60%);
     }
 
-    .team {
-      grid-template-columns: 1fr 1fr;
+    .reviews-copy {
+      padding-block: var(--spacing-section);
     }
 
-    .reviews-photo,
-    .team-photo {
-      grid-area: auto;
+    .reviews-copy > * {
+      max-width: min(100%, 34rem);
+    }
+  }
+
+  /* Metade foto, metade cor. */
+  .half {
+    display: grid;
+  }
+
+  .half-photo {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+
+  .half-copy {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .kids {
+    background: var(--color-accent);
+  }
+
+  .kids-logo {
+    position: relative;
+    width: 9rem;
+    height: auto;
+    margin: -6.5rem 0 1rem;
+  }
+
+  .team .half-photo {
+    object-position: 50% 30%;
+  }
+
+  @media (width >= 48rem) {
+    .half {
+      grid-template-columns: 9fr 11fr;
+      min-height: 36rem;
+    }
+
+    .half-reverse {
+      grid-template-columns: 11fr 9fr;
+    }
+
+    .half-photo {
       height: 0;
       min-height: 100%;
       aspect-ratio: auto;
       object-position: 50% 60%;
     }
 
-    .reviews-copy,
-    .team-copy {
-      display: block;
+    .half-copy {
       align-self: center;
-      max-width: 54rem;
-      padding: var(--spacing-section) 2.5rem var(--spacing-section) clamp(2rem, 6vw, 5rem);
+      padding: var(--spacing-section) max(1.25rem, calc((100vw - var(--container-page)) / 2))
+        var(--spacing-section) clamp(2rem, 6vw, 5.5rem);
     }
 
-    .reviews-head {
-      padding: 0;
-    }
-
-    .reviews-others {
-      margin-top: 2.5rem;
-      padding: 0;
-    }
-
-    .team-copy {
+    .half-reverse .half-copy {
       order: -1;
-      justify-self: end;
-      width: 100%;
-      max-width: calc(var(--container-page) / 2 + 1.25rem);
-      padding-inline: 1.25rem clamp(2rem, 6vw, 5rem);
+      padding-inline: max(1.25rem, calc((100vw - var(--container-page)) / 2))
+        clamp(2rem, 6vw, 5.5rem);
+    }
+
+    /* O escudo fica preso na emenda entre a foto e a cor. */
+    .kids-logo {
+      width: clamp(11rem, 19vw, 17rem);
+      margin: 0 0 1.5rem calc(-1 * clamp(5rem, 14vw, 13rem));
     }
   }
 
-  @media (width >= 64rem) {
-    .reviews-others {
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-    }
-  }
-
-  /* Preços: placa azul do toldo */
+  /* Preços */
   .prices {
-    background: var(--color-blue);
     padding-block: var(--spacing-section);
-    color: var(--color-surface);
-  }
-
-  .prices .sign-number {
-    color: var(--color-accent);
   }
 
   .main-prices {
     display: grid;
-    gap: 2.5rem;
-    margin-top: clamp(1.5rem, 4vw, 3rem);
+    gap: 1rem;
+    margin-top: 1.75rem;
   }
 
   .main-prices li {
     display: grid;
-    align-content: start;
-    gap: 0.6rem;
+    grid-template-columns: 38% 1fr;
+    gap: 1.25rem;
+    align-items: center;
   }
 
-  /* No celular, nome e preço ficam na mesma linha. */
-  @media (width < 48rem) {
+  .price-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+  }
+
+  .price-big {
+    margin-top: 0.4rem;
+    color: var(--color-danger);
+    font-family: var(--font-label);
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  @media (width >= 48rem) {
     .main-prices {
-      gap: 0.9rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1rem, 2.5vw, 2rem);
+      margin-top: 2.5rem;
     }
 
     .main-prices li {
-      grid-template-columns: 1fr auto;
-      align-items: center;
+      grid-template-columns: 1fr;
+      align-content: start;
     }
 
-    .main-prices .sign-number {
-      order: 1;
-      font-size: 2.6rem;
+    .price-photo {
+      aspect-ratio: 4 / 5;
     }
-  }
 
-  .main-prices .title-sm {
-    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem);
+    .price-caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .price-big {
+      flex: none;
+      margin: 0;
+    }
   }
 
   .price-board {
@@ -665,9 +552,9 @@
   }
 
   .price-group summary::after {
-    color: var(--color-accent);
+    color: var(--color-danger);
     content: "+";
-    font-family: var(--font-display);
+    font-family: var(--font-label);
     font-size: 2rem;
     line-height: 1;
   }
@@ -708,7 +595,7 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    border-top: 1px solid rgb(243 246 245 / 0.35);
+    border-top: 1px solid var(--color-border);
     padding-block: 0.6rem;
   }
 
@@ -718,13 +605,7 @@
     white-space: nowrap;
   }
 
-  @media (width >= 48rem) {
-    .main-prices {
-      grid-template-columns: 1fr 1.4fr 1fr;
-    }
-  }
-
-  /* Curso: o vermelho da cabine telefônica */
+  /* Curso */
   .course {
     background: var(--color-danger);
     padding-block: var(--spacing-section);

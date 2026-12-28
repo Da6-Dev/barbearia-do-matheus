@@ -6,11 +6,7 @@ export function Course() {
   return (
     <section id="curso" className="course">
       <div className="page split">
-        <Photo
-          name="portas"
-          sizes="(width >= 48rem) 50vw, 100vw"
-          className="train-window course-photo"
-        />
+        <Photo name="curso" sizes="(width >= 48rem) 50vw, 100vw" className="photo" />
         <div>
           <h2 className="title-lg">Aprenda a profissão com quem vive dela</h2>
           <p className="mt-4 max-w-[34rem] text-lg text-pretty">

@@ -1,5 +1,6 @@
 import { mainPrices, priceGroups } from "../data/site.ts";
 import { BookButton } from "../ui/links.tsx";
+import { Photo } from "../ui/Photo.tsx";
 
 export function Prices() {
   return (
@@ -7,12 +8,13 @@ export function Prices() {
       <div className="page">
         <h2 className="title-lg">Quanto custa</h2>
         <ul className="main-prices">
-          {mainPrices.map(({ name, price }) => (
+          {mainPrices.map(({ name, price, photo }) => (
             <li key={name}>
-              <span className="sign-number">
-                <small>R$</small> {price}
-              </span>
-              <span className="title-sm">{name}</span>
+              <Photo name={photo} sizes="(width >= 48rem) 30vw, 40vw" className="price-photo" />
+              <div className="price-caption">
+                <h3 className="title-md">{name}</h3>
+                <p className="price-big">R$ {price}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -20,7 +22,7 @@ export function Prices() {
           {priceGroups.map(({ title, items }) => (
             <details key={title} className="price-group" data-price-group open>
               <summary>
-                <h3 className="title-md">{title}</h3>
+                <h3 className="label-lg">{title}</h3>
               </summary>
               <ul>
                 {items.map(({ name, price }) => (

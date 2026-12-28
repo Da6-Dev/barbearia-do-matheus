@@ -1,3 +1,5 @@
+import type { PhotoName } from "./photos.ts";
+
 type OpeningHours = {
   label: string;
   /** Dias no padrão schema.org. */
@@ -60,10 +62,10 @@ export const site: Site = {
 };
 
 /** Preços do AppBarber em 28/12/2026. */
-export const mainPrices: Price[] = [
-  { name: "Corte", price: 40 },
-  { name: "Barba com toalha quente", price: 40 },
-  { name: "Corte + barba", price: 80 },
+export const mainPrices: (Price & { photo: PhotoName })[] = [
+  { name: "Corte", price: 40, photo: "corte" },
+  { name: "Barba com toalha quente", price: 40, photo: "barba" },
+  { name: "Corte + barba", price: 80, photo: "completo" },
 ];
 
 export const priceGroups: { title: string; items: Price[] }[] = [

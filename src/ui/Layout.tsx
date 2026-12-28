@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { photosPendingApproval } from "../data/photos.ts";
+import { photosAreDemo } from "../data/photos.ts";
 import { site } from "../data/site.ts";
+import { Logo } from "./Logo.tsx";
 import { BookButton, ExternalLink, PhoneLink } from "./links.tsx";
 
 const home = import.meta.env.BASE_URL;
@@ -11,18 +12,6 @@ const sections = [
   { href: `${home}#curso`, label: "Curso" },
   { href: `${home}#onde-fica`, label: "Onde fica", onPhone: true },
 ];
-
-function Logo({ className }: { className: string }) {
-  return (
-    <img
-      className={className}
-      src={`${home}img/logo.webp`}
-      width={560}
-      height={440}
-      alt={site.name}
-    />
-  );
-}
 
 function Header() {
   return (
@@ -51,7 +40,8 @@ function Header() {
 function Footer() {
   const { address, legal, instagram } = site;
   return (
-    <footer className="footer" data-unapproved-photos={photosPendingApproval || undefined}>
+    <footer className="footer" data-demo-photos={photosAreDemo || undefined}>
+      <div className="pole" aria-hidden="true" />
       <div className="page grid grid-cols-[auto_1fr] items-start gap-x-6 gap-y-4 py-10 md:grid-cols-[auto_1fr_auto] md:gap-16 md:py-16">
         <Logo className="h-auto w-24 md:w-44" />
         <div>
@@ -78,6 +68,11 @@ function Footer() {
             </a>
           </li>
         </ul>
+        {photosAreDemo && (
+          <p className="col-span-full text-sm">
+            Demonstração: as fotos são ilustrativas e não mostram a barbearia.
+          </p>
+        )}
       </div>
     </footer>
   );

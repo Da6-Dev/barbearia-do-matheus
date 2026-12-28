@@ -32,8 +32,8 @@ for (const page of ["index.html", "privacidade/index.html", "404.html"]) {
 }
 
 const home = readFileSync(new URL("index.html", dist), "utf8");
-if (home.includes("data-unapproved-photos") && !home.includes("noindex")) {
-  errors.push("fotos sem autorização em página indexável: veja src/data/photos.ts");
+if (home.includes("data-demo-photos") && !home.includes("noindex")) {
+  errors.push("fotos ilustrativas em página indexável: veja src/data/photos.ts");
 }
 
 for (const file of readdirSync(new URL("assets/", dist))) {

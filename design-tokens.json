@@ -1,28 +1,28 @@
 {
   "contract_version": "1.0.0",
-  "themeName": "Toldo e vagão",
+  "themeName": "Poste de barbeiro",
   "mode": "light",
   "colors": {
-    "bg": "#E3EEF0",
-    "surface": "#F3F6F5",
-    "surfaceAlt": "#BCD5DB",
+    "bg": "#F5F0E4",
+    "surface": "#FFFDF7",
+    "surfaceAlt": "#E8DFCB",
     "ink": "#0B1018",
     "muted": "#43505C",
-    "border": "#8FB0B9",
+    "border": "#C9BDA3",
     "accent": "#E5BF1E",
     "accentInk": "#0B1018",
     "success": "#1F6F4A",
     "danger": "#C0202B"
   },
   "typography": {
-    "displayFont": "Barlow Condensed",
+    "displayFont": "Rye",
     "bodyFont": "Barlow",
-    "baseSizePx": 18,
+    "baseSizePx": 17,
     "scaleRatio": 1.5
   },
-  "radii": { "sm": "4px", "md": "8px", "lg": "56px", "pill": "9999px" },
+  "radii": { "sm": "4px", "md": "8px", "lg": "16px", "pill": "9999px" },
   "spacing": {
-    "sectionYDesktop": "128px",
+    "sectionYDesktop": "120px",
     "sectionYMobile": "56px",
     "containerMaxWidth": "1280px"
   },
@@ -30,7 +30,7 @@
     "ease": "cubic-bezier(0.65, 0, 0.2, 1)",
     "fastMs": 150,
     "normalMs": 300,
-    "slowMs": 1400,
+    "slowMs": 500,
     "respectReducedMotion": true
   }
 }

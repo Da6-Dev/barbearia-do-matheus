@@ -49,7 +49,7 @@ export function Seo({ title, description, indexable, path, siteUrl }: SeoProps) 
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="theme-color" content="#0B1018" />
+      <meta name="theme-color" content="#17338F" />
       {!(siteUrl && indexable) && <meta name="robots" content="noindex, follow" />}
       {url && <link rel="canonical" href={url} />}
       <meta property="og:locale" content="pt_BR" />
