@@ -9,18 +9,18 @@ export function Hero() {
       <div className="hero-wall">
         <div className="hero-copy">
           <h1 className="title-hero">
-            Barba, <br />
+            Barba, <br className="hidden md:block" />
             cabelo <br />e amigos.
           </h1>
-          <p className="mt-6 max-w-[27rem] text-lg text-pretty">
+          <p className="mt-3 max-w-[27rem] text-lg md:mt-6 text-pretty">
             Barbearia raiz no Boa Vista, em Itajubá, para adultos e crianças.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3" data-hero-actions>
+          <div className="actions mt-5 md:mt-7" data-hero-actions>
             <BookButton placement="hero" />
             <WhatsAppButton placement="hero" />
           </div>
         </div>
-        <Photo name="corte" sizes="(width >= 64rem) 50vw, 100vw" className="hero-photo" eager />
+        <Photo name="corte" sizes="(width >= 48rem) 50vw, 100vw" className="hero-photo" eager />
       </div>
     </section>
   );

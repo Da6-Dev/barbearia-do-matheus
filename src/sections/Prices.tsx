@@ -18,9 +18,11 @@ export function Prices() {
         </ul>
         <div className="price-board">
           {priceGroups.map(({ title, items }) => (
-            <div key={title}>
-              <h3 className="title-md">{title}</h3>
-              <ul className="mt-3">
+            <details key={title} className="price-group" data-price-group open>
+              <summary>
+                <h3 className="title-md">{title}</h3>
+              </summary>
+              <ul>
                 {items.map(({ name, price }) => (
                   <li key={name} className="price-row">
                     <span>{name}</span>
@@ -28,10 +30,10 @@ export function Prices() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           ))}
         </div>
-        <div className="mt-12">
+        <div className="actions mt-8 md:mt-12">
           <BookButton placement="precos" />
         </div>
       </div>

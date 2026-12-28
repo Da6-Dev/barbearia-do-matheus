@@ -9,7 +9,7 @@ export function Location() {
       <div className="page split split-top">
         <div>
           <h2 className="title-lg">Procure o toldo listrado</h2>
-          <address className="mt-6 text-xl not-italic">
+          <address className="mt-4 text-lg md:text-xl not-italic">
             {address.street}
             <br />
             {address.district}, {address.city} - {address.state}
@@ -40,12 +40,16 @@ export function Location() {
           <p className="mt-6 max-w-[30rem] text-pretty">
             Aceitamos {paymentMethods}. Tem estacionamento, Wi-Fi, café e entrada acessível.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="actions mt-6 md:mt-8">
             <BookButton placement="onde_fica" />
             <WhatsAppButton placement="onde_fica" />
           </div>
         </div>
-        <Photo name="salao" sizes="(width >= 64rem) 36rem, 100vw" className="train-window" />
+        <Photo
+          name="salao"
+          sizes="(width >= 48rem) 50vw, 100vw"
+          className="train-window salon-photo"
+        />
       </div>
     </section>
   );

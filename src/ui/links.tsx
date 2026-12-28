@@ -54,7 +54,9 @@ export function WhatsAppButton({ placement }: { placement: string }) {
       placement={placement}
       className="button button-outline"
     >
-      Chamar no WhatsApp
+      <span>
+        <span className="max-md:sr-only">Chamar no </span>WhatsApp
+      </span>
     </ExternalLink>
   );
 }

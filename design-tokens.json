@@ -23,7 +23,7 @@
   "radii": { "sm": "4px", "md": "8px", "lg": "56px", "pill": "9999px" },
   "spacing": {
     "sectionYDesktop": "128px",
-    "sectionYMobile": "72px",
+    "sectionYMobile": "56px",
     "containerMaxWidth": "1280px"
   },
   "motion": {
